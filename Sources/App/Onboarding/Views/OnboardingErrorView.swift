@@ -2,6 +2,11 @@ import HAKit
 import SFSafeSymbols
 import Shared
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
 
 struct OnboardingErrorView: View {
     @Environment(\.openURL) private var openURL

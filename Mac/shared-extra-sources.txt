@@ -19,3 +19,7 @@ Sources/MacShared/ProcessInfo+Mac.swift
 Sources/MacShared/View+HA+Mac.swift
 Sources/MacShared/WatchConnectivity+Mac.swift
 Sources/MacShared/CoreLocation+Mac.swift
+Sources/MacShared/Shared.h
+Sources/MacShared/SharedExports+Mac.swift
+Sources/MacShared/MacAppGroup.swift
+Sources/MacShared/MacNativeAppDelegateSupport.swift

@@ -1,5 +1,9 @@
 import Shared
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// A protocol for opening URLs, allowing for easy mocking and testing.
 protocol URLOpening {

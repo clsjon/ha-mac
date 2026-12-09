@@ -33,7 +33,7 @@ public extension NSImage {
     enum RenderingMode: Int { case automatic, alwaysOriginal, alwaysTemplate }
 
     func withRenderingMode(_ mode: RenderingMode) -> NSImage {
-        let copy = self.copy() as! NSImage
+        guard let copy = copy() as? NSImage else { return self }
         copy.isTemplate = mode == .alwaysTemplate
         return copy
     }

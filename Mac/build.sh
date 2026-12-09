@@ -16,8 +16,11 @@ python3 Tools/generate_shared_sources.py ..
 xcodegen generate --quiet
 
 CONFIG="${CONFIG:-Debug}"
+# Outside the repo: upstream's SwiftLint build phase lints every Swift file under it, package
+# checkouts included.
+DERIVED_DATA="${DERIVED_DATA:-$HOME/Library/Developer/Xcode/DerivedData/HomeAssistantMac-native}"
 ARGS=(-project HomeAssistantMac.xcodeproj -scheme HomeAssistantMac -configuration "$CONFIG"
-      -destination 'platform=macOS' -derivedDataPath build/DerivedData)
+      -destination 'platform=macOS' -derivedDataPath "$DERIVED_DATA")
 if [ "${ADHOC:-0}" = 1 ]; then
   xcodebuild "${ARGS[@]}" CODE_SIGNING_ALLOWED=NO ${XCB_ARGS:-} build "$@"
 else
@@ -26,7 +29,8 @@ fi
 
 APP="build/Home Assistant Native.app"
 rm -rf "$APP"
-cp -R "build/DerivedData/Build/Products/$CONFIG/Home Assistant Native.app" "$APP"
+mkdir -p build
+cp -R "$DERIVED_DATA/Build/Products/$CONFIG/Home Assistant Native.app" "$APP"
 if [ "${ADHOC:-0}" = 1 ]; then
   codesign --force --deep --sign - "$APP"
   echo "built: $PWD/$APP (ad-hoc signed)"

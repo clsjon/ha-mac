@@ -14,6 +14,15 @@ public typealias UIImageView = NSImageView
 public typealias UIBezierPath = NSBezierPath
 public typealias UIResponder = NSResponder
 
+public extension NSResponder {
+    // No software keyboard on a Mac: these never fire.
+    static let keyboardWillShowNotification = Notification.Name("UIKeyboardWillShowNotification")
+    static let keyboardWillHideNotification = Notification.Name("UIKeyboardWillHideNotification")
+    static let keyboardDidShowNotification = Notification.Name("UIKeyboardDidShowNotification")
+    static let keyboardDidHideNotification = Notification.Name("UIKeyboardDidHideNotification")
+    static let keyboardFrameEndUserInfoKey = "UIKeyboardFrameEndUserInfoKey"
+}
+
 public extension NSEdgeInsets {
     static var zero: NSEdgeInsets { NSEdgeInsetsZero }
 }

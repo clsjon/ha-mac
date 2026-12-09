@@ -1,7 +1,11 @@
 import CoreLocation
 import Foundation
 import Shared
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 final class OnboardingPermissionsNavigationViewModel: NSObject, ObservableObject {
     /// Defines the different steps in the onboarding permissions flow

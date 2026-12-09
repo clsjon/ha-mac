@@ -1,6 +1,11 @@
 import SFSafeSymbols
 import Shared
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// Asks the user to name this device during onboarding. Pushed onto the onboarding navigation stack;
 /// the cancel button ends the auth flow, and name conflicts surface inline via the request's `errorMessage`.

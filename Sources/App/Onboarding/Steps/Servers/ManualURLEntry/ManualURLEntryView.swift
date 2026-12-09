@@ -1,6 +1,11 @@
 import Combine
 import Shared
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
 
 struct ManualURLEntryView: View, KeyboardReadable {
     @Environment(\.dismiss) private var dismiss

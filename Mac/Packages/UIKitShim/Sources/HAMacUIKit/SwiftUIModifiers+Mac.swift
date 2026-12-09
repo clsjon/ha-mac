@@ -35,14 +35,13 @@ public struct HAMacTextContentType: Equatable {
 }
 
 public enum HAMacTextInputAutocapitalization {
-    case never, words, sentences, characters
+    case never, words, sentences, characters, none, allCharacters
 }
 
 public extension View {
     func navigationBarTitleDisplayMode(_ displayMode: HAMacNavigationBarTitleDisplayMode) -> some View { self }
     func navigationViewStyle(_ style: HAMacNavigationViewStyle) -> some View { self }
     func navigationBarHidden(_ hidden: Bool) -> some View { self }
-    func navigationBarBackButtonHidden(_ hidden: Bool) -> some View { self }
     func statusBarHidden(_ hidden: Bool = true) -> some View { self }
     func statusBar(hidden: Bool) -> some View { self }
     func keyboardType(_ type: HAMacKeyboardType) -> some View { self }
@@ -80,6 +79,11 @@ public extension ToolbarItemPlacement {
     static var navigationBarLeading: ToolbarItemPlacement { .navigation }
     static var navigationBarTrailing: ToolbarItemPlacement { .primaryAction }
     static var bottomBar: ToolbarItemPlacement { .automatic }
+}
+
+public extension ToolbarPlacement {
+    static var navigationBar: ToolbarPlacement { .windowToolbar }
+    static var tabBar: ToolbarPlacement { .windowToolbar }
 }
 
 public extension WidgetFamily {

@@ -1,5 +1,10 @@
 import Foundation
 import Shared
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
 
 enum OpenSettingsDestination {
     case location

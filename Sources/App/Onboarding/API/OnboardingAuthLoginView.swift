@@ -2,6 +2,11 @@ import SFSafeSymbols
 import Shared
 import SwiftUI
 import WebKit
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// The Home Assistant login page for onboarding and re-authentication. Pushed onto the onboarding
 /// navigation stack (`.pushed`, back button cancels) or presented modally with its own navigation bar
@@ -87,6 +92,17 @@ struct OnboardingAuthLoginView: View {
     }
 
     /// Hosts the view model's `WKWebView`; all WebKit behavior lives on the view model.
+    #if os(macOS)
+    private struct LoginWebView: NSViewRepresentable {
+        let webView: WKWebView
+
+        func makeNSView(context: Context) -> WKWebView {
+            webView
+        }
+
+        func updateNSView(_ nsView: WKWebView, context: Context) {}
+    }
+    #else
     private struct LoginWebView: UIViewRepresentable {
         let webView: WKWebView
 
@@ -96,6 +112,7 @@ struct OnboardingAuthLoginView: View {
 
         func updateUIView(_ uiView: WKWebView, context: Context) {}
     }
+    #endif
 }
 
 #Preview {

@@ -1,0 +1,23 @@
+# Repo-relative files or folders compiled into the native Mac app target (module HomeAssistantMac),
+# in addition to Sources/MacApp. Folders contribute their .swift files. A line starting with "!"
+# is an fnmatch exclusion applied to everything listed.
+
+Sources/MacApp
+
+# Upstream app code reused unchanged (guards/imports applied by Mac/Tools/apply_mac_*.py).
+Sources/App/Frontend/Extensions/ConnectionInfo+WebView.swift
+Sources/App/Frontend/ExternalMessageBus/SafeScriptMessageHandler.swift
+Sources/App/Frontend/ExternalMessageBus/ServerOriginValidator.swift
+Sources/App/Onboarding
+
+# Replaced by Mac versions in Sources/MacApp.
+!Sources/App/Onboarding/Views/SafariWebView.swift
+
+# Upstream helpers the onboarding uses.
+Sources/App/Accessibility/AccessibilityIdentifier.swift
+Sources/App/Utilities/Extensions/NSURL+QueryDictionary.swift
+Sources/App/Utilities/URLOpener.swift
+Sources/App/Utilities/OpenSettingsDestination.swift
+Sources/App/Utilities/ServerCertificateTrustMessage.swift
+Sources/App/Frontend/WebView/WebKitEnhancedSecurity.swift
+Sources/App/Utilities/SafeAreaCenteringOffset.swift

@@ -317,8 +317,8 @@ public enum AppConstants {
     /// The App Group ID used by the app and extensions for sharing data.
     public static var AppGroupID: String {
         #if os(macOS)
-        // Native macOS: app groups are Team-ID-prefixed (set in Mac/Support/Info.plist).
-        if let groupID = Bundle.main.object(forInfoDictionaryKey: "HAAppGroupID") as? String {
+        // Native macOS: Team-ID-prefixed group from Info.plist, or a private suite in unsigned builds.
+        if let groupID = MacAppGroup.groupID {
             return groupID
         }
         #endif
@@ -328,7 +328,11 @@ public enum AppConstants {
     public static var AppGroupContainer: URL {
         let fileManager = FileManager.default
 
+        #if os(macOS)
+        let groupDir = MacAppGroup.containerURL
+        #else
         let groupDir = fileManager.containerURL(forSecurityApplicationGroupIdentifier: AppConstants.AppGroupID)
+        #endif
 
         guard let groupDir else {
             Current.Log.error("Unable to get app group container URL; falling back to temporary directory")

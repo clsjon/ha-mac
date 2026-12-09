@@ -20,7 +20,17 @@ public final class UIApplication {
     /// whenever it runs; the shared code then does its foreground work (sensors, local push).
     public var applicationState: State { .active }
 
-    public func open(_ url: URL, options: [String: Any] = [:], completionHandler: ((Bool) -> Void)? = nil) {
+    public struct OpenExternalURLOptionsKey: RawRepresentable, Hashable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static let universalLinksOnly = OpenExternalURLOptionsKey(rawValue: "UIApplicationOpenURLOptionUniversalLinksOnly")
+    }
+
+    public func open(
+        _ url: URL,
+        options: [OpenExternalURLOptionsKey: Any] = [:],
+        completionHandler: ((Bool) -> Void)? = nil
+    ) {
         let result = NSWorkspace.shared.open(url)
         completionHandler?(result)
     }

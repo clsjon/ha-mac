@@ -19,7 +19,10 @@ import SystemConfiguration
 
         super.init()
 
+        #if !HA_NATIVE_MAC
+        // Catalyst only: the native app's delegate implements these itself (MacNativeAppDelegateSupport).
         MacBridgeAppDelegateHandler.swizzleAppDelegate()
+        #endif
 
         for name: Notification.Name in [
             NSApplication.didFinishLaunchingNotification,
