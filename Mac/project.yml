@@ -109,7 +109,12 @@ targets:
       # libraries absorbed into the framework); a second link would make Xcode build them dynamic.
       - target: Shared
       - package: HAKit
+      # Declared `.dynamic`, so Xcode doesn't embed it on its own the way it does the frameworks it
+      # makes for packages. Unembedded, a Debug build only ran when dyld found the DerivedData copy
+      # through the rpath, and only when signed ad-hoc: a team-signed app refuses that copy and
+      # dies at launch with "Library not loaded: @rpath/PromiseKitDynamic.framework".
       - package: PromiseKitDynamic
+        embed: true
       - package: SFSafeSymbols
       - package: KeychainAccess
       - package: Alamofire
