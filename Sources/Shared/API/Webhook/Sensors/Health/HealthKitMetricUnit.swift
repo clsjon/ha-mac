@@ -1,4 +1,4 @@
-#if os(iOS) && !targetEnvironment(macCatalyst)
+#if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
 import Foundation
 
 /// The unit a metric's samples are read in. Kept free of `HealthKit` types so the metric catalog

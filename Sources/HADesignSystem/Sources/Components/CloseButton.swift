@@ -13,7 +13,7 @@ public struct CloseButton: View {
         case large
 
         var size: CGFloat {
-            #if targetEnvironment(macCatalyst)
+            #if (targetEnvironment(macCatalyst) || os(macOS))
             switch self {
             case .small:
                 return 24

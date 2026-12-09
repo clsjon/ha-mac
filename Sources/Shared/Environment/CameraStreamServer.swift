@@ -1,6 +1,6 @@
 import Foundation
 
-#if os(iOS) && !targetEnvironment(macCatalyst)
+#if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
 import CoreImage
 import CoreVideo
 import KeychainAccess

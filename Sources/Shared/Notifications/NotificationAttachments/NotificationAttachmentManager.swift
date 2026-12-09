@@ -1,7 +1,11 @@
 import Alamofire
 import Foundation
 import PromiseKit
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 import UniformTypeIdentifiers
 import UserNotifications
 
@@ -52,7 +56,7 @@ class NotificationAttachmentManagerImpl: NotificationAttachmentManager {
                 // we'll try loading in the content extension, no need to decorate the thumbnail
                 throw error
             } else {
-                #if os(iOS)
+                #if (os(iOS) || os(macOS))
                 return try .value(self.attachment(for: error, api: api))
                 #else
                 throw error
@@ -111,7 +115,7 @@ class NotificationAttachmentManagerImpl: NotificationAttachmentManager {
             if case NotificationAttachmentManagerServiceError.noAttachment = error {
                 throw error
             } else {
-                #if os(iOS)
+                #if (os(iOS) || os(macOS))
                 return try .value(self.savedImage(for: error, api: api).0)
                 #else
                 throw error
@@ -158,7 +162,7 @@ class NotificationAttachmentManagerImpl: NotificationAttachmentManager {
         }
     }
 
-    #if os(iOS)
+    #if (os(iOS) || os(macOS))
     private func savedImage(
         for error: Error,
         api: HomeAssistantAPI

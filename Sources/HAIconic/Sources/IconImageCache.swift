@@ -1,4 +1,8 @@
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// Memoizes the bitmaps behind `IconDrawable.image(ofSize:color:edgeInsets:)`, which rasterizes a glyph
 /// through TextKit on every call. Callers ask for the same glyph repeatedly: a SwiftUI row re-renders for

@@ -1,5 +1,9 @@
-#if os(iOS)
+#if (os(iOS) || os(macOS))
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public extension UIBarButtonItem {
     convenience init(icon: MaterialDesignIcons, target: Any?, action: Selector?) {

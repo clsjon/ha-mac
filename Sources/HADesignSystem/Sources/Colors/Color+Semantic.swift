@@ -1,6 +1,8 @@
 import SwiftUI
 #if canImport(UIKit)
 import UIKit
+#elseif os(macOS)
+import HAMacUIKit
 #endif
 
 public extension ShapeStyle where Self == Color {
@@ -141,7 +143,7 @@ private func displayP3(_ red: Double, _ green: Double, _ blue: Double, opacity: 
 private func adaptive(light: Color, dark: Color) -> Color {
     #if os(watchOS)
     return dark
-    #elseif canImport(UIKit)
+    #elseif canImport(UIKit) || os(macOS)
     return Color(UIColor { traits in
         traits.userInterfaceStyle == .dark ? UIColor(dark) : UIColor(light)
     })
@@ -150,7 +152,7 @@ private func adaptive(light: Color, dark: Color) -> Color {
     #endif
 }
 
-#if canImport(UIKit)
+#if canImport(UIKit) || os(macOS)
 public extension UIColor {
     static let haPrimary = UIColor(red: 0x00 / 255.0, green: 0x9A / 255.0, blue: 0xC7 / 255.0, alpha: 1)
 }

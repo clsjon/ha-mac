@@ -1,7 +1,11 @@
 import Combine
 import Foundation
-#if os(iOS) && !targetEnvironment(macCatalyst)
+#if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 #endif
 
 final class DevicePoseSensorUpdateSignaler: BaseSensorUpdateSignaler, SensorProviderUpdateSignaler {
@@ -26,7 +30,7 @@ final class DevicePoseSensorUpdateSignaler: BaseSensorUpdateSignaler, SensorProv
                 self?.signal()
             }
             .store(in: &cancellables)
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         UIDevice.current.beginGeneratingDeviceOrientationNotifications()
         NotificationCenter.default.publisher(for: UIDevice.orientationDidChangeNotification)
             .sink { _ in
@@ -42,13 +46,13 @@ final class DevicePoseSensorUpdateSignaler: BaseSensorUpdateSignaler, SensorProv
         super.stopObserving()
         guard isObserving else { return }
         cancellables.removeAll()
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         UIDevice.current.endGeneratingDeviceOrientationNotifications()
         #endif
         isObserving = false
     }
 
-    #if os(iOS) && !targetEnvironment(macCatalyst)
+    #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
     private static func recordDeviceOrientation() {
         Current.hinge.setDeviceOrientation(rawValue: UIDevice.current.orientation.rawValue)
     }

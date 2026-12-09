@@ -48,7 +48,7 @@ final class CameraStreamSensor: SensorProvider {
     }
 
     func sensors() -> Promise<[WebhookSensor]> {
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         guard Current.motionDetection.canDetectMotion else {
             return .init(error: CameraStreamError.unavailable)
         }

@@ -1,6 +1,11 @@
 import Foundation
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
 
-#if os(iOS)
+#if (os(iOS) || os(macOS))
 enum NotificationAttachmentErrorImage {
     static func saveImage(
         for error: Error,

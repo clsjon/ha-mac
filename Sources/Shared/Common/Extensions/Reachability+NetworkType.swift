@@ -1,5 +1,5 @@
 import Foundation
-#if os(iOS)
+#if (os(iOS) || os(macOS))
 import CoreTelephony
 import Network
 #endif
@@ -64,7 +64,7 @@ public enum NetworkType: Int, CaseIterable {
         }
     }
 
-    #if os(iOS) && !targetEnvironment(macCatalyst)
+    #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
     init(_ radioTech: String) {
         if [CTRadioAccessTechnologyNR, CTRadioAccessTechnologyNRNSA].contains(radioTech) {
             // although these are declared available in 14.0, they will crash on use before 14.1
@@ -95,7 +95,7 @@ public enum NetworkType: Int, CaseIterable {
     #endif
 }
 
-#if os(iOS)
+#if (os(iOS) || os(macOS))
 public final class NetworkReachability {
     /// Posted when connectivity actually changed, which `ConnectivityWrapper` decides after refreshing
     /// network information: the network type changed, or the device moved to a different Wi-Fi network.
@@ -167,7 +167,7 @@ public final class NetworkReachability {
         case .wifi:
             return .wifi
         case .cellular:
-            #if !targetEnvironment(macCatalyst)
+            #if !(targetEnvironment(macCatalyst) || os(macOS))
             return getWWANNetworkType()
             #else
             return .cellular
@@ -175,7 +175,7 @@ public final class NetworkReachability {
         }
     }
 
-    #if !targetEnvironment(macCatalyst)
+    #if !(targetEnvironment(macCatalyst) || os(macOS))
     static func getWWANNetworkType() -> NetworkType {
         let networkTypes = (CTTelephonyNetworkInfo().serviceCurrentRadioAccessTechnology ?? [:])
             .sorted(by: { $0.key < $1.key })

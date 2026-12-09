@@ -2,8 +2,12 @@ import Foundation
 #if canImport(IOKit)
 import IOKit.ps
 #endif
-#if os(iOS)
+#if (os(iOS) || os(macOS))
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 #endif
 #if os(watchOS)
 import WatchKit
@@ -19,7 +23,7 @@ public class DeviceWrapper {
     public lazy var batteryNotificationCenter = DeviceWrapperBatteryNotificationCenter()
 
     public lazy var batteries: () -> [DeviceBattery] = {
-        #if targetEnvironment(macCatalyst)
+        #if (targetEnvironment(macCatalyst) || os(macOS))
         let blob = IOPSCopyPowerSourcesInfo().takeRetainedValue()
         let powerSources = IOPSCopyPowerSourcesList(blob).takeRetainedValue() as [CFTypeRef]
 
@@ -27,7 +31,7 @@ public class DeviceWrapper {
             .map { IOPSGetPowerSourceDescription(blob, $0).takeUnretainedValue() }
             .compactMap { $0 as? [String: Any] }
             .map { DeviceBattery(powerSourceDescription: $0) }
-        #elseif os(iOS)
+        #elseif (os(iOS) || os(macOS))
         return [DeviceBattery(device: UIDevice.current)]
         #elseif os(watchOS)
         return [DeviceBattery(device: WKInterfaceDevice.current())]
@@ -39,7 +43,7 @@ public class DeviceWrapper {
     }
 
     public lazy var volumes: () -> [URLResourceKey: Int64]? = {
-        #if os(iOS)
+        #if (os(iOS) || os(macOS))
         return try? URL(fileURLWithPath: NSHomeDirectory()).resourceValues(forKeys: [
             .volumeAvailableCapacityForImportantUsageKey,
             .volumeAvailableCapacityKey,
@@ -60,7 +64,7 @@ public class DeviceWrapper {
     }
 
     public lazy var identifierForVendor: () -> String? = {
-        #if os(iOS)
+        #if (os(iOS) || os(macOS))
         return UIDevice.current.identifierForVendor?.uuidString
         #elseif os(watchOS)
         return WKInterfaceDevice.current().identifierForVendor?.uuidString
@@ -68,10 +72,10 @@ public class DeviceWrapper {
     }
 
     public lazy var inspecificModel: () -> String = {
-        #if targetEnvironment(macCatalyst)
+        #if (targetEnvironment(macCatalyst) || os(macOS))
         // UIDevice returns 'iPad' on Mac, so we hard-code it
         return "Mac"
-        #elseif os(iOS)
+        #elseif (os(iOS) || os(macOS))
         return UIDevice.current.model
         #elseif os(watchOS)
         return WKInterfaceDevice.current().model
@@ -79,12 +83,12 @@ public class DeviceWrapper {
     }
 
     public lazy var deviceName: () -> String = {
-        #if targetEnvironment(macCatalyst)
+        #if (targetEnvironment(macCatalyst) || os(macOS))
         return Current.macBridge.deviceName
         #elseif os(visionOS)
         // Since after iOS 16 device name is same as model
         return "Apple Vision Pro"
-        #elseif os(iOS)
+        #elseif (os(iOS) || os(macOS))
         return UIDevice.current.name
         #elseif os(watchOS)
         return WKInterfaceDevice.current().name
@@ -92,12 +96,12 @@ public class DeviceWrapper {
     }
 
     public lazy var systemName: () -> String = {
-        #if targetEnvironment(macCatalyst)
+        #if (targetEnvironment(macCatalyst) || os(macOS))
         // UIDevice returns 'iOS' on Mac, so we hard-code it
         return "macOS"
         #elseif os(visionOS)
         return "visionOS"
-        #elseif os(iOS)
+        #elseif (os(iOS) || os(macOS))
         // iOS
         return UIDevice.current.systemName
         #elseif os(watchOS)
@@ -107,7 +111,7 @@ public class DeviceWrapper {
     }
 
     public lazy var systemVersion: () -> String = {
-        #if os(iOS)
+        #if (os(iOS) || os(macOS))
         if Current.isCatalyst {
             // Catalyst on 11.0 (at least 20A5354i) reports "14.0" to `UIDevice`
             let version = ProcessInfo.processInfo.operatingSystemVersion
@@ -151,7 +155,7 @@ public class DeviceWrapper {
     }
 
     public lazy var idleTime: () -> Measurement<UnitDuration>? = {
-        #if targetEnvironment(macCatalyst)
+        #if (targetEnvironment(macCatalyst) || os(macOS))
         let seconds = CGEventSource.secondsSinceLastEventType(
             .combinedSessionState,
             eventType: /*
@@ -169,7 +173,7 @@ public class DeviceWrapper {
     }
 
     public var screens: () -> [DeviceScreen]? = {
-        #if targetEnvironment(macCatalyst)
+        #if (targetEnvironment(macCatalyst) || os(macOS))
         return Current.macBridge.screens.map { .init(identifier: $0.identifier, name: $0.name) }
         #else
         return nil

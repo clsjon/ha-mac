@@ -1,6 +1,10 @@
 import SFSafeSymbols
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public extension View {
     /// Renders the currently presented `ToastPresenter.shared` toast as a top overlay. Attach once at

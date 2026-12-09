@@ -1,0 +1,21 @@
+# Repo-relative files or folders compiled into the macOS Shared framework in addition to
+# upstream's Shared-iOS membership.
+
+# The AppKit bridge: a plug-in bundle under Catalyst, plain framework code natively.
+Sources/MacBridge/MacBridgeAppDelegateHandler.swift
+Sources/MacBridge/MacBridgeImpl.swift
+Sources/MacBridge/MacBridgeNetworkConnectivityImpl.swift
+Sources/MacBridge/MacBridgeNetworkMonitor.swift
+Sources/MacBridge/MacBridgeScreenImpl.swift
+Sources/MacBridge/MacBridgeStatusItem.swift
+Sources/MacBridge/MacBridgeUpdateRelauncher.swift
+Sources/MacBridge/NSEvent+Additions.swift
+Sources/MacBridge/Bundle+Additions.swift
+
+# Mac stand-ins for iOS-only SDK types (see Sources/MacShared/README.md).
+Sources/MacShared/CoreMotion+Mac.swift
+Sources/MacShared/AVAudioSession+Mac.swift
+Sources/MacShared/ProcessInfo+Mac.swift
+Sources/MacShared/View+HA+Mac.swift
+Sources/MacShared/WatchConnectivity+Mac.swift
+Sources/MacShared/CoreLocation+Mac.swift

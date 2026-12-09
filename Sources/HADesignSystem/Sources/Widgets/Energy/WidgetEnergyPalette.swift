@@ -2,6 +2,11 @@
 import Foundation
 import SwiftUI
 import WidgetKit
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// Colours and value formatting shared across the Energy widget views. Colours adapt to light/dark.
 public enum WidgetEnergyPalette {

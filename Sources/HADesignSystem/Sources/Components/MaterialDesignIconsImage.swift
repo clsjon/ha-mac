@@ -1,7 +1,11 @@
 #if !os(watchOS)
 import HAIconic
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// A Material Design icon as a template `Image`, so the caller tints it with `foregroundStyle`.
 ///

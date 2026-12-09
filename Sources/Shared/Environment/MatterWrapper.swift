@@ -1,4 +1,4 @@
-#if canImport(HomeKit) && canImport(Matter) && os(iOS) && !targetEnvironment(macCatalyst)
+#if canImport(HomeKit) && canImport(Matter) && os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
 import HomeKit
 import Matter
 #endif
@@ -9,7 +9,7 @@ import PromiseKit
 
 public class MatterWrapper {
     public var isAvailable: Bool = {
-        #if canImport(MatterSupport) && !targetEnvironment(macCatalyst)
+        #if canImport(MatterSupport) && !(targetEnvironment(macCatalyst) || os(macOS))
         return true
         #else
         return false
@@ -18,7 +18,7 @@ public class MatterWrapper {
 
     public var threadCredentialsSharingEnabled: Bool {
         // For now mac is not returning thread credentials for some reason
-        #if canImport(ThreadNetwork) && !targetEnvironment(macCatalyst)
+        #if canImport(ThreadNetwork) && !(targetEnvironment(macCatalyst) || os(macOS))
         return true
         #else
         return false
@@ -26,7 +26,7 @@ public class MatterWrapper {
     }
 
     public var threadCredentialsStoreInKeychainEnabled: Bool {
-        #if canImport(ThreadNetwork) && !targetEnvironment(macCatalyst)
+        #if canImport(ThreadNetwork) && !(targetEnvironment(macCatalyst) || os(macOS))
         return true
         #else
         return false
@@ -36,7 +36,7 @@ public class MatterWrapper {
     /// Ignores signing: without the entitlements it is still true and the call fails.
     /// Lazy, so the extensions never query HomeKit.
     public lazy var canShareDevice: Bool = {
-        #if canImport(HomeKit) && canImport(Matter) && os(iOS) && !targetEnvironment(macCatalyst)
+        #if canImport(HomeKit) && canImport(Matter) && os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         if #available(iOS 27, *) {
             return HMAccessorySetupManager.isSupported
         }
@@ -46,7 +46,7 @@ public class MatterWrapper {
         #endif
     }()
 
-    #if os(iOS)
+    #if (os(iOS) || os(macOS))
     public var threadClientService: ThreadClientProtocol = ThreadClientService()
 
     public var lastCommissionServerIdentifier: Identifier<Server>? {
@@ -55,7 +55,7 @@ public class MatterWrapper {
     }
 
     public lazy var commission: (_ server: Server) -> Promise<String?> = { [self] server in
-        #if canImport(MatterSupport) && !targetEnvironment(macCatalyst)
+        #if canImport(MatterSupport) && !(targetEnvironment(macCatalyst) || os(macOS))
         lastCommissionServerIdentifier = server.identifier
         Current.settingsStore.matterLastCommissionedDeviceName = nil
 
@@ -86,7 +86,7 @@ public class MatterWrapper {
     }
 
     public var shareDevice: @MainActor (_ request: MatterShareRequest) async throws -> Void = { request in
-        #if canImport(HomeKit) && canImport(Matter) && os(iOS) && !targetEnvironment(macCatalyst)
+        #if canImport(HomeKit) && canImport(Matter) && os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         guard let setupRequest = MatterWrapper.accessorySetupRequest(for: request) else {
             throw MatterShareError.invalidRequest
         }
@@ -97,7 +97,7 @@ public class MatterWrapper {
         #endif
     }
 
-    #if canImport(HomeKit) && canImport(Matter) && os(iOS) && !targetEnvironment(macCatalyst)
+    #if canImport(HomeKit) && canImport(Matter) && os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
     static func accessorySetupRequest(for request: MatterShareRequest) -> HMAccessorySetupRequest? {
         guard let payload = setupPayload(for: request) else {
             return nil
@@ -136,7 +136,7 @@ public class MatterWrapper {
 
     /// No system text in the message: it is localized, and the frontend reads only the code.
     public static func shareError(for error: Error) -> WebSocketMessage.ResultError {
-        #if canImport(HomeKit) && canImport(Matter) && os(iOS) && !targetEnvironment(macCatalyst)
+        #if canImport(HomeKit) && canImport(Matter) && os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         if let error = error as? HMError, error.code == .operationCancelled {
             return .canceled("the user dismissed the setup sheet")
         }

@@ -45,7 +45,7 @@ final class KioskModeSensor: SensorProvider {
 
     func sensors() -> Promise<[WebhookSensor]> {
         var sensors: [WebhookSensor] = []
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         let isEnabled = Current.kioskSettings.enabled
         let sensor = WebhookSensor(
             name: "Kiosk Mode",

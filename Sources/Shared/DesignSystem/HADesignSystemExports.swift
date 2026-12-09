@@ -9,6 +9,6 @@
 @_exported import HAModels
 @_exported import HANetworking
 @_exported import HAWatchCommunicationMessages
-#if os(iOS)
+#if (os(iOS) || os(macOS))
 @_exported import HAUtilities
 #endif

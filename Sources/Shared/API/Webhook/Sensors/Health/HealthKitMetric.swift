@@ -1,4 +1,4 @@
-#if os(iOS) && !targetEnvironment(macCatalyst)
+#if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
 import Foundation
 
 /// Describes one Apple Health sample type and how it becomes a Home Assistant sensor.

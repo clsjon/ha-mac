@@ -1,6 +1,11 @@
 #if !os(watchOS)
 import HAIconic
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// The cog that opens the app's own settings.
 ///

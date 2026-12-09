@@ -1,6 +1,11 @@
 import Foundation
 import HADesignSystem
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public extension Color {
     init(hex: String?) {

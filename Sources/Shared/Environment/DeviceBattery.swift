@@ -4,8 +4,12 @@ import Foundation
 import IOKit.ps
 #endif
 
-#if os(iOS)
+#if (os(iOS) || os(macOS))
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 #elseif os(watchOS)
 import WatchKit
 #endif
@@ -24,7 +28,7 @@ public struct DeviceBattery {
             }
         }
 
-        #if targetEnvironment(macCatalyst)
+        #if (targetEnvironment(macCatalyst) || os(macOS))
         init(verboseInfo: [String: Any]) {
             let isCharged = verboseInfo[kIOPSIsChargedKey] as? Bool ?? false
             let isCharging = verboseInfo[kIOPSIsChargingKey] as? Bool ?? false
@@ -40,7 +44,7 @@ public struct DeviceBattery {
         }
         #endif
 
-        #if os(iOS)
+        #if (os(iOS) || os(macOS))
         init(state: UIDevice.BatteryState) {
             switch state {
             case .charging: self = .charging
@@ -102,7 +106,7 @@ public struct DeviceBattery {
     }
     #endif
 
-    #if os(iOS)
+    #if (os(iOS) || os(macOS))
     init(device: UIDevice) {
         let isMonitoringEnabled = device.isBatteryMonitoringEnabled
         device.isBatteryMonitoringEnabled = true

@@ -1,5 +1,9 @@
 import Foundation
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public extension MaterialDesignIcons {
     /// PNG data for the icon a server-side value names, sized for an App Intents

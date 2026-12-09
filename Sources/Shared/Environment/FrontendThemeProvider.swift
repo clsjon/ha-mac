@@ -3,6 +3,8 @@ import HADesignSystem
 import SwiftUI
 #if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
 #endif
 
 /// Caches the captured frontend theme in memory and resolves it into colours native screens can use.

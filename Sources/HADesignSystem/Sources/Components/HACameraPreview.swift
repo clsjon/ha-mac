@@ -1,7 +1,11 @@
-#if !os(watchOS)
+#if !os(watchOS) && !os(macOS)
 import AVFoundation
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// A live camera feed that reports the barcodes it sees. The capture half of the frontend's
 /// `ha-qr-scanner`, which does the same job with `getUserMedia` and a `<video>` element.

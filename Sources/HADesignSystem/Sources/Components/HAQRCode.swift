@@ -1,7 +1,11 @@
 #if !os(watchOS)
 import CoreImage.CIFilterBuiltins
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// A QR code drawn from a string. The SwiftUI counterpart of the frontend's `ha-qr-code`.
 ///

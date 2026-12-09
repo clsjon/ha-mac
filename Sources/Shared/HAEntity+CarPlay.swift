@@ -2,7 +2,11 @@ import Foundation
 import HAKit
 import PromiseKit
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public extension HAEntity {
     func onPress(for api: HomeAssistantAPI) -> Promise<Void> {
@@ -16,7 +20,7 @@ public extension HAEntity {
 
     func getIcon() -> UIImage? {
         let image = getMDI()
-        #if os(iOS)
+        #if os(iOS) && !os(macOS)
         return image.carPlayIcon(color: stateIconColor())
         #else
         return image.image(ofSize: .init(width: 50, height: 50), color: nil)

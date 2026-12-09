@@ -1,4 +1,4 @@
-#if os(iOS) && !targetEnvironment(macCatalyst)
+#if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
 import Foundation
 
 /// One of the three rings the Fitness app draws. Kept free of `HealthKit` types so the metric catalog

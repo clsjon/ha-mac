@@ -1,9 +1,13 @@
 import HADesignSystem
 import ObjectiveC.runtime
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public struct Style {
-    #if os(iOS)
+    #if os(iOS) && !os(macOS)
     public var onboardingTitle: (_ label: UILabel) -> Void = { label in
         label.font = .boldSystemFont(ofSize: UIFont.preferredFont(forTextStyle: .title1).pointSize)
         label.textColor = .label

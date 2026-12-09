@@ -1,6 +1,10 @@
-#if os(iOS)
+#if (os(iOS) || os(macOS))
 import Foundation
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 private var activityIndicatorAssociationKey: UInt8 = 0
 

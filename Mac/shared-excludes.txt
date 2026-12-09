@@ -1,0 +1,20 @@
+# fnmatch patterns (repo-relative) left out of the macOS Shared framework.
+# Only code that cannot exist on a Mac belongs here (frameworks missing from the macOS SDK);
+# anything else gets a platform guard or a HAMacUIKit stand-in.
+
+# CarPlay framework.
+Sources/Shared/MaterialDesignIcons+CarPlay.swift
+
+# Live Activities (ActivityKit is iOS-only).
+Sources/Shared/LiveActivity/*
+
+# UIKit view helpers with no Mac counterpart.
+Sources/Shared/Common/Extensions/NSLayoutConstraint+Additions.swift
+Sources/Shared/Common/Extensions/UIView+StackView.swift
+Sources/Shared/Extensions/UIViewController+Extensions.swift
+Sources/Shared/Common/Extensions/UIBarButtonItem+Additions.swift
+Sources/Shared/Common/Extensions/UIImageView+UIActivityIndicator.swift
+Sources/Shared/Extensions/UIScreen+Orientation.swift
+
+# The Dynamic Island toast view (a UIWindowScene overlay); the Toast model stays.
+Sources/Shared/Toast/DynamicIslandToast/ToastView.swift

@@ -1,6 +1,10 @@
 import Foundation
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public extension FrontendColors {
     /// The resolved color for the light (default) theme, if the CSS value can be parsed.

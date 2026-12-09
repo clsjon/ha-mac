@@ -1,4 +1,4 @@
-#if os(iOS) && !targetEnvironment(macCatalyst)
+#if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
 import HealthKit
 
 /// The parts of `HKHealthStore` that `HealthKitService` uses.

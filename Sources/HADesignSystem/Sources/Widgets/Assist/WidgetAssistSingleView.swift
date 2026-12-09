@@ -2,7 +2,11 @@
 import Foundation
 import HAIconic
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 import WidgetKit
 
 /// The small Assist widget: the Assist glyph over the action and the pipeline it will open.

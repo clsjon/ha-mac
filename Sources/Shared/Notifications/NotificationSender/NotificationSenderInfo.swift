@@ -1,5 +1,9 @@
 import Foundation
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public struct NotificationSenderInfo: Equatable {
     public enum Source: Equatable {

@@ -1,6 +1,10 @@
-#if !os(watchOS)
+#if !os(watchOS) && !os(macOS)
 import Foundation
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// The display's own corner radius, so a view hugging the screen edge can match its curve.
 ///

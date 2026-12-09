@@ -1,0 +1,105 @@
+# Native macOS Home Assistant client (XcodeGen). Upstream's HomeAssistant.xcodeproj is untouched;
+# this project compiles the same shared code for the macosx SDK. Build with Mac/build.sh.
+name: HomeAssistantMac
+include:
+  - Generated/Shared.yml
+options:
+  bundleIdPrefix: com.claes
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    DEVELOPMENT_TEAM: 5SH484XF4J
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "2026.12.1"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: YES
+    CLANG_ENABLE_MODULES: YES
+    SWIFT_INSTALL_OBJC_HEADER: NO
+    DEAD_CODE_STRIPPING: YES
+packages:
+  Alamofire: {url: https://github.com/Alamofire/Alamofire.git, exactVersion: 5.12.2}
+  HAKit: {url: https://github.com/home-assistant/HAKit.git, exactVersion: 0.4.21}
+  GRDB: {url: https://github.com/groue/GRDB.swift.git, exactVersion: 7.12.1}
+  KeychainAccess: {url: https://github.com/kishikawakatsumi/KeychainAccess.git, exactVersion: 4.2.2}
+  ObjectMapper: {url: https://github.com/tristanhimmelman/ObjectMapper.git, exactVersion: 4.4.3}
+  SFSafeSymbols: {url: https://github.com/SFSafeSymbols/SFSafeSymbols.git, exactVersion: 7.0.0}
+  XCGLogger: {url: https://github.com/DaveWoodCom/XCGLogger, exactVersion: 7.1.5}
+  Sodium: {url: https://github.com/jedisct1/swift-sodium, exactVersion: 0.12.0}
+  ZIPFoundation: {url: https://github.com/weichsel/ZIPFoundation.git, exactVersion: 0.9.21}
+  Dependencies: {url: https://github.com/pointfreeco/swift-dependencies, exactVersion: 1.17.2}
+  PromiseKitDynamic: {path: ../Sources/PromiseKitDynamic}
+  SharedPush: {path: ../Sources/SharedPush}
+  HADesignSystem: {path: ../Sources/HADesignSystem}
+  HAIconic: {path: ../Sources/HAIconic}
+  HANetworking: {path: ../Sources/HANetworking}
+  HAModels: {path: ../Sources/HAModels}
+  HAUtilities: {path: ../Sources/HAUtilities}
+  WebhookCrypto: {path: ../Sources/WebhookCrypto}
+  HAWatchCommunicationMessages: {path: ../Sources/HAWatchCommunicationMessages}
+  UIKitShim: {path: Packages/UIKitShim}
+targets:
+  Shared:
+    type: framework
+    platform: macOS
+    # sources: Generated/Shared.yml (upstream's Shared-iOS list + Mac/shared-extra-sources.txt)
+    settings:
+      base:
+        PRODUCT_NAME: Shared
+        PRODUCT_MODULE_NAME: Shared
+        PRODUCT_BUNDLE_IDENTIFIER: com.claes.HomeAssistantMac.Shared
+        INFOPLIST_FILE: ../Sources/Shared/Resources/Info.plist
+        # MacBridge (compiled in here) uses NSApplication.
+        APPLICATION_EXTENSION_API_ONLY: NO
+        DEFINES_MODULE: YES
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: SharedPush
+      - package: HADesignSystem
+      - package: HAIconic
+      - package: HANetworking
+      - package: WebhookCrypto
+      - package: HAModels
+      - package: HAWatchCommunicationMessages
+      - package: HAUtilities
+      - package: ZIPFoundation
+      - package: GRDB
+      - package: Alamofire
+      - package: SFSafeSymbols
+      - package: KeychainAccess
+      - package: ObjectMapper
+      - package: XCGLogger
+      - package: Sodium
+      - package: HAKit
+      - package: PromiseKitDynamic
+      - package: Dependencies
+      - package: UIKitShim
+        product: HAMacUIKit
+      - sdk: CoreMediaIO.framework
+      - sdk: CoreLocation.framework
+      - sdk: UserNotifications.framework
+  HomeAssistantMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: ../Sources/MacApp
+    settings:
+      base:
+        PRODUCT_NAME: Home Assistant Native
+        PRODUCT_MODULE_NAME: HomeAssistantMac
+        PRODUCT_BUNDLE_IDENTIFIER: com.claes.HomeAssistantMac
+        INFOPLIST_FILE: Support/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Support/HomeAssistantMac.entitlements
+        SKIP_INSTALL: NO
+    dependencies:
+      # As upstream's App: HANetworking/HAModels/HADesignSystem live only inside Shared (static
+      # libraries absorbed into the framework); a second link would make Xcode build them dynamic.
+      - target: Shared
+      - package: HAKit
+      - package: PromiseKitDynamic
+      - package: SFSafeSymbols
+      - package: KeychainAccess
+      - package: Alamofire

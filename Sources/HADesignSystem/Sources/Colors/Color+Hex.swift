@@ -1,6 +1,10 @@
 import Foundation
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// Builds a colour from the hex notation the palette is written in.
 ///
@@ -71,11 +75,22 @@ public extension UIColor {
     }
 
     convenience init(_ rgba: String, defaultColor: UIColor = .clear) {
+        #if os(macOS)
+        // AppKit's init(cgColor:) is failable, so a non-failable init can't delegate to it.
+        let color = (UIColor(rgbaString: rgba) ?? defaultColor).usingColorSpace(.sRGB) ?? .clear
+        self.init(
+            srgbRed: color.redComponent,
+            green: color.greenComponent,
+            blue: color.blueComponent,
+            alpha: color.alphaComponent
+        )
+        #else
         if let color = UIColor(rgbaString: rgba) {
             self.init(cgColor: color.cgColor)
         } else {
             self.init(cgColor: defaultColor.cgColor)
         }
+        #endif
     }
 
     func hexString(_ includeAlpha: Bool = true) -> String {

@@ -3,7 +3,11 @@ import Foundation
 import HAIconic
 import SFSafeSymbols
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 import WidgetKit
 
 /// The to-do widget: the list's name, a reload and an add control, then the open items with their

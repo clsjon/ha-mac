@@ -5,7 +5,11 @@ import HAKit
 import HAKit_PromiseKit
 import ObjectMapper
 import PromiseKit
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public class HomeAssistantAPI {
     public enum APIError: Error, Equatable {
@@ -775,7 +779,7 @@ public class HomeAssistantAPI {
                     "push_token": pushID,
                 ]
 
-                #if os(iOS) && !targetEnvironment(macCatalyst)
+                #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
                 if #available(iOS 17.2, *) {
                     // Push-to-start token (stored in Keychain at launch, updated via stream).
                     // The relay server uses this token to start a Live Activity entirely via APNs.
@@ -1181,7 +1185,7 @@ public class HomeAssistantAPI {
         }
     }
 
-    #if os(iOS)
+    #if (os(iOS) || os(macOS))
     public enum ManualUpdateType {
         case userRequested
         case appOpened

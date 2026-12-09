@@ -2,6 +2,14 @@ import Foundation
 import HADesignSystem
 import SwiftUI
 
+// Native macOS: see Sources/MacShared/View+HA+Mac.swift.
+#if !os(macOS)
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
+
 public extension View {
     func embeddedInHostingController() -> UIHostingController<some View> {
         let provider = ViewControllerProvider()
@@ -82,3 +90,4 @@ private final class ResolverViewController: UIViewController {
         onResolve?(parent)
     }
 }
+#endif

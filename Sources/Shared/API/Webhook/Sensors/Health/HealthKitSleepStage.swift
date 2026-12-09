@@ -1,4 +1,4 @@
-#if os(iOS) && !targetEnvironment(macCatalyst)
+#if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
 import Foundation
 
 /// One of the states a sleep analysis sample can record, mirroring `HKCategoryValueSleepAnalysis`.

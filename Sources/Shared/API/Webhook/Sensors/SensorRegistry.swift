@@ -29,7 +29,7 @@ public enum SensorRegistry {
             WebhookSensorId.cameraMotion.rawValue,
             WebhookSensorId.cameraStream.rawValue,
         ]
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         ids.formUnion(HealthKitMetric.all.map(\.uniqueID))
         #endif
         return ids
@@ -86,7 +86,7 @@ public enum SensorRegistry {
 
         ids.formUnion(PedometerSensor.allSensorIDs)
 
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         ids.formUnion(HealthKitMetric.all.map(\.uniqueID))
         #endif
 

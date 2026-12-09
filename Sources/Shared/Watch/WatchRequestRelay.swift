@@ -1,5 +1,7 @@
 import Foundation
+#if canImport(WatchConnectivity)
 import WatchConnectivity
+#endif
 
 /// Performs a watch HTTP request on the paired iPhone instead of on the watch, when the iPhone is
 /// close enough to answer immediately.

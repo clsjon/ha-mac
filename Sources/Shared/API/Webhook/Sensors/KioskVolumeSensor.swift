@@ -19,7 +19,7 @@ final class KioskVolumeSensorUpdateSignaler: BaseSensorUpdateSignaler, SensorPro
     override func observe() {
         super.observe()
         guard !isObserving else { return }
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         // `outputVolume` only emits KVO changes while the app's audio session is active, so activate
         // a non-intrusive ambient session that mixes with other audio purely to receive volume
         // change callbacks. It's deactivated again in `stopObserving()` when the sensor is disabled.
@@ -47,7 +47,7 @@ final class KioskVolumeSensorUpdateSignaler: BaseSensorUpdateSignaler, SensorPro
         observation = nil
         cancellable?.cancel()
         cancellable = nil
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         // Release the audio session we activated for volume observation, letting other audio resume.
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         #endif
@@ -64,7 +64,7 @@ final class KioskVolumeSensor: SensorProvider {
 
     func sensors() -> Promise<[WebhookSensor]> {
         var sensors: [WebhookSensor] = []
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         let volume = Int((AVAudioSession.sharedInstance().outputVolume * 100).rounded())
         sensors.append(with(WebhookSensor(
             name: "Kiosk Volume",

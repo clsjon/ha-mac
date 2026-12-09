@@ -4,10 +4,14 @@ public protocol MotionDetectionObserver: AnyObject {
     func motionStateDidChange(for manager: MotionDetectionManager)
 }
 
-#if os(iOS) && !targetEnvironment(macCatalyst)
+#if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
 import AVFoundation
 import HAKit
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// Detects motion using the device's front camera via simple frame differencing
 /// on the luminance (Y) plane. Designed for kiosk/wall-mounted usage: the capture

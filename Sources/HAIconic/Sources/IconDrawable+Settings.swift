@@ -1,5 +1,9 @@
-#if os(iOS)
+#if (os(iOS) || os(macOS))
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public extension IconDrawable {
     static var settingsIconSize: CGSize { .init(width: 24, height: 24) }

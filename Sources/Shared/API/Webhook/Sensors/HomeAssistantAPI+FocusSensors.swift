@@ -10,7 +10,7 @@ public extension HomeAssistantAPI {
     /// that changed are the only ones the caller is waiting on.
     func updateFocusSensors(trigger: LocationUpdateTrigger = .Signaled) -> Promise<Void> {
         var providers: [SensorProvider.Type] = [FocusSensor.self]
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         // Focus Filters, and so the name of the running Focus, are an iOS feature.
         providers.append(FocusNameSensor.self)
         #endif

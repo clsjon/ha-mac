@@ -1,6 +1,10 @@
-#if os(iOS)
+#if (os(iOS) || os(macOS))
 import GRDB
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 import XCGLogger
 import ZIPFoundation
 
@@ -23,6 +27,7 @@ public extension XCGLogger {
             return
         }
 
+        #if !os(macOS)
         Current.Log.debug("Exporting logs as filename \(archiveURL.absoluteString)")
         let fileManager = FileManager.default
 
@@ -42,6 +47,7 @@ public extension XCGLogger {
         }
 
         source.present(controller, animated: true, completion: nil)
+        #endif
     }
 
     func archiveURL() -> URL? {

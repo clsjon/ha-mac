@@ -1,5 +1,7 @@
 import Foundation
+#if canImport(WatchConnectivity)
 import WatchConnectivity
+#endif
 
 public extension HAWatchConnectivity {
     enum ConnectivityError: LocalizedError {

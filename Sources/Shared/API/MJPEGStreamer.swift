@@ -1,6 +1,10 @@
 import Alamofire
 import Foundation
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// Combines MJPEG response-boundary notifications with mTLS client certificate handling.
 ///

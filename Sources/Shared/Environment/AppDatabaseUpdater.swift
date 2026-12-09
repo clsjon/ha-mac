@@ -4,7 +4,11 @@ import HADesignSystem
 import HAKit
 import SFSafeSymbols
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 // MARK: - AppDatabaseUpdater
 

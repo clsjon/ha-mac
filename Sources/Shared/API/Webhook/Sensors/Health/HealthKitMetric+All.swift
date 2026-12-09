@@ -1,4 +1,4 @@
-#if os(iOS) && !targetEnvironment(macCatalyst)
+#if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
 import Foundation
 
 // TODO: Grow the catalog in follow-up PRs. Deliberately left out of the first release, roughly in

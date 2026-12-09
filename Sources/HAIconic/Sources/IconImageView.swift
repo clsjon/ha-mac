@@ -9,9 +9,13 @@
 //  For more information see https://github.com/home-assistant/Iconic
 //
 
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
-#if os(iOS) || os(tvOS)
+#if (os(iOS) || os(tvOS)) && !os(macOS)
 /** An Image View subclass, capable of rendering icons. Only supported for iOS and tvOS. */
 public class IconImageView: UIImageView {
 

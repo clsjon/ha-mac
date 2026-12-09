@@ -8,7 +8,7 @@ public final class DevicePoseSensor: SensorProvider {
     }
 
     public func sensors() -> Promise<[WebhookSensor]> {
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         let observer = Current.hinge
 
         guard observer.isSupported else {

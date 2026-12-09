@@ -2,6 +2,11 @@
 import HAIconic
 import SFSafeSymbols
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// A full-width action button for the foot of a modal.
 ///

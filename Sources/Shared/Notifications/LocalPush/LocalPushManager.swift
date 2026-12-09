@@ -92,7 +92,7 @@ public class LocalPushManager {
     private var settledRegistrationToken: NSObjectProtocol?
     private var tokens = [HACancellable]()
 
-    #if os(iOS) && !targetEnvironment(macCatalyst)
+    #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
     /// Live Activity pushes whose confirm waits on the app's reply; see the tracker for the flow.
     let liveActivityConfirms = LiveActivityLocalPushConfirmTracker()
     #endif
@@ -105,7 +105,7 @@ public class LocalPushManager {
         self.server = server
         self.notificationCommunicationDecorator = notificationCommunicationDecorator
 
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         liveActivityConfirms.confirm = { [weak self] confirmID in
             self?.sendConfirm(confirmID: confirmID).cauterize()
         }
@@ -352,7 +352,7 @@ public class LocalPushManager {
 
         if Self.isCommand(userInfo) {
             Current.Log.info("local push: handled as command, suppressing banner")
-            #if os(iOS) && !targetEnvironment(macCatalyst)
+            #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
             if let deferredConfirmID, let liveActivityTag {
                 // The app ends the Live Activity; without its reply the channel is re-opened and the
                 // server re-sends the end through APNs, which reaches the activity by its push token.
@@ -407,7 +407,7 @@ public class LocalPushManager {
         // A live update only starts/updates the Live Activity via the delegate, silent or not; it
         // never surfaces a standalone banner (the widget is the only visual feedback, matching
         // NotificationManager.willPresent).
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         if let deferredConfirmID, let tag {
             // The app can only show it while in the foreground, so the confirm waits for the app's
             // reply; without one the channel is re-opened and the server re-sends the push through
@@ -426,7 +426,7 @@ public class LocalPushManager {
     /// app, the server can only re-send through APNs when the registration has remote push, and a
     /// push without a tag never becomes an activity.
     private func deferrableConfirmID(for event: LocalPushEvent, liveActivityTag: String?) -> String? {
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         guard Current.isAppExtension, Current.settingsStore.pushID != nil, liveActivityTag != nil else {
             return nil
         }
@@ -456,7 +456,7 @@ public class LocalPushManager {
     /// push token Core holds counts: that is what lets an APNs re-send end it while the app is
     /// suspended, and it keeps clears of ordinary notifications from waiting on the app.
     private static func liveActivityEndTag(in userInfo: [AnyHashable: Any]) -> String? {
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         guard #available(iOS 17.2, *),
               let hadict = userInfo["homeassistant"] as? [String: Any],
               (hadict["command"] as? String) == "clear_notification",

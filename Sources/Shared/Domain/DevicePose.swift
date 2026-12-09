@@ -1,4 +1,9 @@
 import Foundation
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// How a folding device is being held or stood, worked out from its hinge and its orientation.
 ///

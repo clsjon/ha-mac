@@ -1,5 +1,10 @@
 import Foundation
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public struct RoundedCorner: Shape {
     public var radius: CGFloat = .infinity

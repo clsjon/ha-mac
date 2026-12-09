@@ -1,6 +1,10 @@
 import Foundation
 import KeychainAccess
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// Contains shared constants
 public enum AppConstants {
@@ -56,7 +60,7 @@ public enum AppConstants {
 
     /// Home Assistant Blue
     public static var tintColor: UIColor {
-        #if os(iOS)
+        #if (os(iOS) || os(macOS))
         return UIColor { [lighterTintColor, darkerTintColor] (traitCollection: UITraitCollection) -> UIColor in
             traitCollection.userInterfaceStyle == .dark ? lighterTintColor : darkerTintColor
         }
@@ -74,7 +78,7 @@ public enum AppConstants {
     }
 
     /// Help icon UIBarButtonItem
-    #if os(iOS)
+    #if os(iOS) && !os(macOS)
     public static var helpBarButtonItem: UIBarButtonItem {
         with(UIBarButtonItem(
             icon: .helpCircleOutlineIcon,
@@ -312,7 +316,13 @@ public enum AppConstants {
 
     /// The App Group ID used by the app and extensions for sharing data.
     public static var AppGroupID: String {
-        "group." + BundleID.lowercased()
+        #if os(macOS)
+        // Native macOS: app groups are Team-ID-prefixed (set in Mac/Support/Info.plist).
+        if let groupID = Bundle.main.object(forInfoDictionaryKey: "HAAppGroupID") as? String {
+            return groupID
+        }
+        #endif
+        return "group." + BundleID.lowercased()
     }
 
     public static var AppGroupContainer: URL {

@@ -5,6 +5,7 @@ let package = Package(
     name: "HAModels",
     platforms: [
         .iOS(.v16),
+        .macOS("26.0"),
         .watchOS(.v9),
     ],
     products: [

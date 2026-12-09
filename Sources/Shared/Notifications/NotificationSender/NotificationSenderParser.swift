@@ -1,6 +1,10 @@
 import Foundation
 import SharedPush
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 import UserNotifications
 
 public enum NotificationSenderParser {

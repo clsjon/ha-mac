@@ -1,8 +1,12 @@
 import Combine
 import Foundation
 import PromiseKit
-#if os(iOS) && !targetEnvironment(macCatalyst)
+#if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 #endif
 
 final class KioskBrightnessSensorUpdateSignaler: BaseSensorUpdateSignaler, SensorProviderUpdateSignaler {
@@ -25,7 +29,7 @@ final class KioskBrightnessSensorUpdateSignaler: BaseSensorUpdateSignaler, Senso
     override func observe() {
         super.observe()
         guard !isObserving else { return }
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         // Control Center / hardware changes can fire many notifications in quick succession; debounce so
         // we send a single sensor update once the brightness settles, instead of a burst of webhooks.
         cancellable = notificationCenter.publisher(for: UIScreen.brightnessDidChangeNotification)
@@ -55,7 +59,7 @@ final class KioskBrightnessSensor: SensorProvider {
 
     func sensors() -> Promise<[WebhookSensor]> {
         var sensors: [WebhookSensor] = []
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         let brightness = Int((Current.screenBrightness() * 100).rounded())
         sensors.append(with(WebhookSensor(
             name: "Kiosk Brightness",

@@ -2,8 +2,12 @@ import Foundation
 #if canImport(IOKit)
 import IOKit.ps
 #endif
-#if os(iOS)
+#if (os(iOS) || os(macOS))
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 #endif
 #if os(watchOS)
 import WatchKit
@@ -24,7 +28,7 @@ public class DeviceWrapperBatteryNotificationCenter {
         addIOKitObserver(for: kIOPSNotifyPowerSource as CFString)
         #endif
 
-        #if os(iOS)
+        #if (os(iOS) || os(macOS))
         UIDevice.current.isBatteryMonitoringEnabled = true
         addObserver(for: UIDevice.batteryStateDidChangeNotification)
         #endif
@@ -45,7 +49,7 @@ public class DeviceWrapperBatteryNotificationCenter {
         )
         #endif
 
-        #if os(iOS)
+        #if (os(iOS) || os(macOS))
         UIDevice.current.isBatteryMonitoringEnabled = true
         #endif
     }

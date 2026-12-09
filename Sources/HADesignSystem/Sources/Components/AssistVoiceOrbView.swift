@@ -1,6 +1,10 @@
 import HAIconic
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// Animated orb shown while Assist is listening. Voice activity is shown by a plain circle behind the
 /// orb that grows and shrinks with the microphone input level (0...1), no glow or shadow involved.

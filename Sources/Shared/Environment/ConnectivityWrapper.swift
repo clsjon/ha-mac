@@ -1,5 +1,5 @@
 import Foundation
-#if os(iOS)
+#if (os(iOS) || os(macOS))
 import CoreTelephony
 #endif
 import NetworkExtension
@@ -185,7 +185,7 @@ public class ConnectivityWrapper {
         return applied.state
     }
 
-    #if targetEnvironment(macCatalyst)
+    #if (targetEnvironment(macCatalyst) || os(macOS))
     init() {
         self.hasWiFi = { Current.macBridge.networkConnectivity.hasWiFi }
         self.connectivityDidChangeNotification = { Current.macBridge.networkConnectivityDidChangeNotification }
@@ -233,7 +233,7 @@ public class ConnectivityWrapper {
         )
     }
 
-    #elseif os(iOS)
+    #elseif (os(iOS) || os(macOS))
     init() {
         let reachability = NetworkReachability()
 
@@ -284,7 +284,7 @@ public class ConnectivityWrapper {
     }
     #endif
 
-    #if os(iOS) && !targetEnvironment(macCatalyst)
+    #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
     public var telephonyCarriers: () -> [String: CTCarrier]? = {
         CTTelephonyNetworkInfo().serviceSubscriberCellularProviders
     }
@@ -307,7 +307,7 @@ public class ConnectivityWrapper {
             await self?.refreshNetworkInformation()
         }
 
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(networkPathDidUpdate(_:)),

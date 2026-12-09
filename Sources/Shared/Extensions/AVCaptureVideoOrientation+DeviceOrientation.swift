@@ -1,8 +1,12 @@
 import Foundation
 
-#if os(iOS)
+#if os(iOS) && !os(macOS)
 import AVFoundation
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public extension AVCaptureVideoOrientation {
     /// The video orientation that keeps captured frames upright for a device held in

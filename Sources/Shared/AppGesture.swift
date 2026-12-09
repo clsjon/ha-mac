@@ -1,6 +1,10 @@
 import Foundation
 import SFSafeSymbols
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public enum HAGestureActionCategory: String, CaseIterable {
     case homeAssistant

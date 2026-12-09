@@ -45,7 +45,7 @@ final class KioskScreensaverSensor: SensorProvider {
 
     func sensors() -> Promise<[WebhookSensor]> {
         var sensors: [WebhookSensor] = []
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         let isVisible = Current.kiosk.isScreensaverVisible
         let sensor = WebhookSensor(
             name: "Kiosk Screensaver",

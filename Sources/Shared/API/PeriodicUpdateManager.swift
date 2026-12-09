@@ -1,7 +1,11 @@
-#if os(iOS)
+#if (os(iOS) || os(macOS))
 import Foundation
 import PromiseKit
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public class PeriodicUpdateManager {
     public let applicationStateGetter: () -> UIApplication.State

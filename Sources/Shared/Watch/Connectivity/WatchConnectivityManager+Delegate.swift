@@ -1,5 +1,7 @@
 import Foundation
+#if canImport(WatchConnectivity)
 import WatchConnectivity
+#endif
 
 extension WatchConnectivityManager {
     // MARK: Internal receive entry points (testable without concrete WCSession types)
@@ -54,7 +56,7 @@ extension WatchConnectivityManager: WCSessionDelegate {
         }
         notifyState()
         notifyReachability()
-        #if os(iOS)
+        #if (os(iOS) || os(macOS))
         notifyWatchState()
         #endif
     }
@@ -63,7 +65,7 @@ extension WatchConnectivityManager: WCSessionDelegate {
         notifyReachability()
     }
 
-    #if os(iOS)
+    #if (os(iOS) || os(macOS))
     public func sessionDidBecomeInactive(_ session: WCSession) {
         notifyState()
     }
@@ -125,7 +127,7 @@ extension WatchConnectivityManager: WCSessionDelegate {
                 "WatchConnectivity guaranteed message \(identifier) failed permanently: \(error.localizedDescription)"
             )
         }
-        #if os(iOS)
+        #if (os(iOS) || os(macOS))
         resolveComplicationTransfer(userInfoTransfer, error: error)
         #endif
     }

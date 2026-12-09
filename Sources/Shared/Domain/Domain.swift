@@ -1,6 +1,10 @@
 import Foundation
 import HAKit
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public enum Domain: String, CaseIterable {
     case automation

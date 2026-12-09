@@ -62,7 +62,7 @@ public struct RegistrationOwnership {
     /// in the foreground it asks anyway, so nothing is sent then and the next background launch still notifies.
     public func noteHeldBack(by server: Server) {
         DispatchQueue.main.async { [self] in
-            #if os(iOS)
+            #if (os(iOS) || os(macOS))
             guard !Current.isForegroundApp() else { return }
             #endif
             guard let owner = Current.settingsStore.currentRegistrationIdentity(for: server).ownerVendorID else {

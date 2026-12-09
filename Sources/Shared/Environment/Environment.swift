@@ -9,6 +9,11 @@ import os
 import PromiseKit
 import UserNotifications
 import XCGLogger
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public enum AppConfiguration: Int, CaseIterable, CustomStringConvertible, Equatable {
     case fastlaneSnapshot
@@ -360,8 +365,8 @@ public class AppEnvironment {
         #endif
     }
 
-    #if os(iOS)
-    #if !targetEnvironment(macCatalyst)
+    #if (os(iOS) || os(macOS))
+    #if !(targetEnvironment(macCatalyst) || os(macOS))
     /// Call `_ = Current.liveActivityRegistry` on the main thread at launch (before any
     /// background thread can access it) to avoid a lazy-init race between concurrent callers.
     public lazy var liveActivityRegistry: LiveActivityRegistryProtocol? = {
@@ -492,7 +497,7 @@ public class AppEnvironment {
         $0.register(provider: ActiveSensor.self)
         $0.register(provider: FrontmostAppSensor.self)
         $0.register(provider: FocusSensor.self)
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         // Focus Filters, and so the name of the running Focus, are an iOS feature.
         $0.register(provider: FocusNameSensor.self)
         #endif
@@ -507,7 +512,7 @@ public class AppEnvironment {
         $0.register(provider: KioskScreensaverSensor.self)
         $0.register(provider: CameraMotionSensor.self)
         $0.register(provider: CameraStreamSensor.self)
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         $0.register(provider: HingeSensor.self)
         $0.register(provider: DevicePoseSensor.self)
         $0.register(provider: HealthKitSensor.self)
@@ -535,8 +540,12 @@ public class AppEnvironment {
     /// reporting built on it stays testable from the iOS unit-test target.
     public var watchDeviceRegistrations: WatchDeviceRegistrationStore = KeychainWatchDeviceRegistrationStore()
 
-    #if targetEnvironment(macCatalyst)
+    #if (targetEnvironment(macCatalyst) || os(macOS))
     public var macBridge: MacBridge = {
+        #if os(macOS)
+        // Native macOS build: the bridge is compiled into this framework, no plug-in to load.
+        return MacBridgeImpl()
+        #else
         guard let pluginUrl = Bundle(for: AppEnvironment.self).builtInPlugInsURL,
               let bundle = Bundle(url: pluginUrl.appendingPathComponent("MacBridge.bundle")) else {
             fatalError("couldn't load mac bridge bundle")
@@ -549,6 +558,7 @@ public class AppEnvironment {
         } else {
             fatalError("couldn't load mac bridge principal class")
         }
+        #endif
     }()
     #endif
 
@@ -595,7 +605,7 @@ public class AppEnvironment {
     /// `Production` for the App Store) is what tells them apart; the payload is signed, not encrypted.
     static func isTestFlightReceipt() -> Bool {
         guard let url = Bundle.main.appStoreReceiptURL else { return false }
-        #if targetEnvironment(macCatalyst)
+        #if (targetEnvironment(macCatalyst) || os(macOS))
         guard let receipt = try? Data(contentsOf: url),
               let marker = "ProductionSandbox".data(using: .utf8) else { return false }
         return receipt.range(of: marker) != nil
@@ -604,7 +614,7 @@ public class AppEnvironment {
         #endif
     }
 
-    #if os(iOS)
+    #if (os(iOS) || os(macOS))
     public var isAppExtension = AppConstants.BundleID != Bundle.main.bundleIdentifier
     #elseif os(watchOS)
     public var isAppExtension = false
@@ -625,7 +635,7 @@ public class AppEnvironment {
     }()
 
     public var isCatalyst: Bool = {
-        #if targetEnvironment(macCatalyst)
+        #if (targetEnvironment(macCatalyst) || os(macOS))
         return true
         #else
         return false
@@ -756,7 +766,7 @@ public class AppEnvironment {
         }
 
         public var isActivityAvailable: () -> Bool = {
-            #if os(iOS) && targetEnvironment(simulator)
+            #if (os(iOS) || os(macOS)) && targetEnvironment(simulator)
             return { true }
             #else
             return CMMotionActivityManager.isActivityAvailable
@@ -790,7 +800,7 @@ public class AppEnvironment {
 
     public var pedometer = Pedometer()
 
-    #if os(iOS) && !targetEnvironment(macCatalyst)
+    #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
     public var healthKitService = HealthKitService()
     #endif
 

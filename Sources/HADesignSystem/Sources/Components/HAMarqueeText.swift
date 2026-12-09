@@ -1,5 +1,10 @@
 #if !os(watchOS)
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// Text that scrolls itself into view when it is wider than the space it has, then scrolls back. The
 /// SwiftUI counterpart of the frontend's `ha-marquee-text`.

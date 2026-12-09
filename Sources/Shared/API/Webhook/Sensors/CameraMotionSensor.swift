@@ -47,7 +47,7 @@ final class CameraMotionSensor: SensorProvider {
     }
 
     func sensors() -> Promise<[WebhookSensor]> {
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         let manager = Current.motionDetection
 
         guard manager.canDetectMotion else {

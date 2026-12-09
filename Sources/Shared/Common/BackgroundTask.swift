@@ -1,7 +1,11 @@
 import Foundation
 import PromiseKit
-#if os(iOS)
+#if (os(iOS) || os(macOS))
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 #endif
 
 public enum BackgroundTask: String {
@@ -68,7 +72,7 @@ public enum HomeAssistantBackgroundTask {
     ) -> Promise<ReturnType> {
         func describe(_ identifier: IdentifierType?) -> String {
             if let identifier {
-                #if os(iOS)
+                #if (os(iOS) || os(macOS))
                 if let identifier = identifier as? UIBackgroundTaskIdentifier {
                     return String(describing: identifier.rawValue)
                 } else {

@@ -57,7 +57,7 @@ final class AudioOutputSensor: SensorProvider {
 
     func sensors() -> Promise<[WebhookSensor]> {
         var sensors: [WebhookSensor] = []
-        #if os(iOS)
+        #if (os(iOS) || os(macOS))
         let audioOutput = getAudioOutput().compactMap(\.type).joined(separator: ", ")
         sensors.append(.init(
             name: "Audio Output",
@@ -69,7 +69,7 @@ final class AudioOutputSensor: SensorProvider {
         return .value(sensors)
     }
 
-    #if os(iOS)
+    #if (os(iOS) || os(macOS))
     private func getAudioOutput() -> [AudioOutput] {
         let outputs = AVAudioSession.sharedInstance().currentRoute.outputs
 

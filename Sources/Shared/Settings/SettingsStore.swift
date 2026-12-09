@@ -2,7 +2,11 @@ import CoreLocation
 import CoreMotion
 import Foundation
 import KeychainAccess
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public class SettingsStore {
     let keychain = AppConstants.Keychain
@@ -153,7 +157,7 @@ public class SettingsStore {
         Set(prefs.stringArray(forKey: seenTestFlightMessageIDsKey) ?? [])
     }
 
-    #if os(iOS)
+    #if (os(iOS) || os(macOS))
     public var matterLastPreferredNetWorkMacExtendedAddress: String? {
         get {
             keychain["matterLastPreferredNetWorkMacExtendedAddress"]
@@ -748,7 +752,7 @@ public class SettingsStore {
         }
     }
 
-    #if os(iOS)
+    #if (os(iOS) || os(macOS))
     public var gestures: [AppGesture: HAGestureAction] {
         get {
             guard let data = prefs.data(forKey: "gesturesSettings"),

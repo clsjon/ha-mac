@@ -1,6 +1,10 @@
-#if os(iOS)
+#if (os(iOS) || os(macOS))
 import Foundation
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 public protocol ImpactFeedbackGeneratorProtocol {
     func impactOccurred()

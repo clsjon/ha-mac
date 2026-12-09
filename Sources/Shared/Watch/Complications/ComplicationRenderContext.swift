@@ -1,7 +1,11 @@
 import Foundation
 import HADesignSystem
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// The resolved rendering inputs a complication face needs, derived once from a
 /// `WatchComplicationConfig` plus the live entity state (or rendered templates).

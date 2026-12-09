@@ -1,5 +1,9 @@
 import CoreGraphics
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 /// The box the vendored paths are drawn in, the same one a Material Design glyph uses.
 private let viewBoxSide: CGFloat = 24
