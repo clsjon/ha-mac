@@ -2217,10 +2217,10 @@ O servidor só responde enquanto o aplicativo está aberto, e para quando você 
 "settings.widgets.select.footer.title" = "Selecione um widget ao qual adicionar esta entidade.";
 "settings.widgets.select.item_count.title" = "%li itens";
 "settings.widgets.select.title" = "Adicionar ao widget";
-"settings.widgets.tile_actions.footer" = "What entity tiles on every widget do when their tap behaviors are left on Default. Entities that can't do the chosen behavior keep their own.";
-"settings.widgets.tile_actions.title" = "Entity tiles";
+"settings.widgets.tile_actions.footer" = "O que os blocos de entidades fazem em todos os widgets quando seus comportamentos de toque estão em Padrão. Entidades que não suportam o comportamento escolhido mantêm o seu próprio.";
+"settings.widgets.tile_actions.title" = "Blocos de entidades";
 "settings.widgets.title" = "Widgets";
-"settings.widgets.your_widgets.footer" = "Widgets created here are available in the \"%@\" widget when you add a widget from the widget gallery.";
+"settings.widgets.your_widgets.footer" = "Os widgets criados aqui ficam disponíveis no widget \"%@\" quando você adiciona um widget pela galeria de widgets.";
 "settings.widgets.your_widgets.title" = "Seus widgets";
 "settings_details.actions.actions_synced.empty" = "Nenhuma ação sincronizada";
 "settings_details.actions.actions_synced.footer" = "As ações definidas em .yaml não são editáveis no dispositivo.";
