@@ -88,6 +88,18 @@ struct OnboardingNavigationView: View {
         case .secondary:
             serversList
                 .navigationTitle(L10n.Settings.ConnectionSection.addServer)
+            #if os(macOS)
+                // The native macOS app adds a server in a sheet, and the servers list's own Cancel (off
+                // on Catalyst, which uses a window) would call a `dismiss` inside the stack that can't
+                // close it. This one uses the container's, and sits on the root page only, like iOS's.
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(L10n.cancelLabel) {
+                            dismiss()
+                        }
+                    }
+                }
+            #endif
         }
     }
 

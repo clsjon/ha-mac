@@ -86,7 +86,7 @@ final class MacMenuBarModel: ObservableObject {
             keyEquivalent: ","
         ) { info in
             info.activate()
-            NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+            MacSettingsOpener.open()
         })
         items.append(AppMacBridgeStatusItemMenuItem(
             name: "Quit Home Assistant",

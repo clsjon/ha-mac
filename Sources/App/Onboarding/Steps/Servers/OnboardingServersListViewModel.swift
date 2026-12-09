@@ -55,7 +55,7 @@ final class OnboardingServersListViewModel: ObservableObject {
 
         // Demo servers for trying the flow by hand in a debug build. Not in the test host: they arrive a
         // second and a half later, so whether a test sees them would depend on how busy the machine is.
-        if Current.appConfiguration == .debug, !Current.isRunningTests {
+        if Current.appConfiguration == .debug, !Current.isRunningTests, Self.showsDemoServers {
             for (idx, instance) in [
                 DiscoveredHomeAssistant(
                     manualURL: URL(string: "https://jigsaw.w3.org/HTTP/Basic")!,
@@ -87,6 +87,16 @@ final class OnboardingServersListViewModel: ObservableObject {
                 }
             }
         }
+    }
+
+    /// The native macOS app's Debug build is also what gets installed and used day to day, so it lists
+    /// the demo servers only when asked: `HA_MAC_DEMO_SERVERS=1` in the environment.
+    private static var showsDemoServers: Bool {
+        #if HA_NATIVE_MAC
+        return ProcessInfo.processInfo.environment["HA_MAC_DEMO_SERVERS"] == "1"
+        #else
+        return true
+        #endif
     }
 
     func stopDiscovery() {

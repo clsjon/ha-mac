@@ -175,7 +175,7 @@ final class MacFrontendController: NSObject, ObservableObject {
         case "haptic":
             NSHapticFeedbackManager.defaultPerformer.perform(.generic, performanceTime: .now)
         case "config_screen/show":
-            NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+            MacSettingsOpener.open()
         default:
             Current.Log.verbose("external bus message not handled on Mac: \(type)")
         }
