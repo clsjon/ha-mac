@@ -4,10 +4,13 @@ import WebKit
 
 /// Debug builds only: with `HA_MAC_SNAPSHOT=/path/prefix` in the environment, the app writes a PNG of
 /// its key window every few seconds (`prefix-1.png`, …), web content included. Lets a build be
-/// checked over SSH, where `screencapture` has no display access.
+/// checked over SSH, where `screencapture` has no display access. `cacheDisplay` forces SwiftUI
+/// renders mid-update, so the log fills with "Publishing changes from within view updates"
+/// warnings while this runs; without it there are none.
 enum MacDebugSnapshot {
     static func startIfRequested() {
         guard let prefix = ProcessInfo.processInfo.environment["HA_MAC_SNAPSHOT"] else { return }
+        NSLog("HA_MAC_SNAPSHOT: writing window snapshots to \(prefix)-N.png")
         let interval = Double(ProcessInfo.processInfo.environment["HA_MAC_SNAPSHOT_INTERVAL"] ?? "") ?? 5
         var count = 0
         Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { timer in

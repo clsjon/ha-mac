@@ -1,5 +1,9 @@
 import Shared
+#if canImport(UIKit)
 import UIKit
+#else
+import HAMacUIKit
+#endif
 
 class AppMacBridgeStatusItemConfiguration: MacBridgeStatusItemConfiguration {
     init(

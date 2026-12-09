@@ -29,6 +29,11 @@ struct MacFrontendView: View {
             }
         }
         .focusedSceneObject(controller)
+        .onReceive(NotificationCenter.default.publisher(for: .macOpenFrontendPath)) { note in
+            guard let info = note.userInfo, info["server"] as? String == controller.server.identifier.rawValue,
+                  let path = info["path"] as? String else { return }
+            controller.navigate(toPath: path)
+        }
         .onAppear { controller.load() }
         .onDisappear { controller.retire() }
     }

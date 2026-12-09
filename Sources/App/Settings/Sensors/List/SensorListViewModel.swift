@@ -2,6 +2,11 @@ import Combine
 import Foundation
 import PromiseKit
 import Shared
+#if canImport(UIKit)
+import UIKit
+#else
+import HAMacUIKit
+#endif
 
 class SensorListViewModel: ObservableObject {
     /// The server whose selection this screen edits, or `nil` on the root screen of an install with
@@ -30,7 +35,7 @@ class SensorListViewModel: ObservableObject {
 
     /// Whether the Apple Health sensor screen can be reached from here.
     var isHealthKitAvailable: Bool {
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         return Current.healthKitService.isAvailable()
         #else
         return false
@@ -40,7 +45,7 @@ class SensorListViewModel: ObservableObject {
     /// How many Apple Health metrics are switched on for this server, shown as the badge of the
     /// link to their screen.
     var enabledHealthSensorCount: Int {
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         return HealthKitMetric.all.filter { enabledUniqueIDs.contains($0.uniqueID) }.count
         #else
         return 0
@@ -52,7 +57,7 @@ class SensorListViewModel: ObservableObject {
     var showHealthSection: Bool {
         guard isHealthKitAvailable else { return false }
         guard isSearching else { return true }
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         let term = searchTerm.trimmingCharacters(in: .whitespacesAndNewlines)
         if L10n.SettingsSensors.Health.Sensors.title.localizedStandardContains(term) { return true }
         return HealthKitMetric.all.contains { $0.name.localizedStandardContains(term) }
@@ -204,7 +209,7 @@ class SensorListViewModel: ObservableObject {
     /// Apple Health metrics are managed on their own screen — there are over a hundred of them, so
     /// leaving them here would bury every other sensor.
     static func excludingHealthSensors(_ sensors: [WebhookSensor]) -> [WebhookSensor] {
-        #if os(iOS) && !targetEnvironment(macCatalyst)
+        #if os(iOS) && !(targetEnvironment(macCatalyst) || os(macOS))
         return sensors.filter { !HealthKitSensor.isHealthSensor(uniqueID: $0.UniqueID) }
         #else
         return sensors

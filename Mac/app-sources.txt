@@ -21,3 +21,7 @@ Sources/App/Utilities/OpenSettingsDestination.swift
 Sources/App/Utilities/ServerCertificateTrustMessage.swift
 Sources/App/Frontend/WebView/WebKitEnhancedSecurity.swift
 Sources/App/Utilities/SafeAreaCenteringOffset.swift
+Sources/App/Settings/Observation/NotificationCategory+Observation.swift
+Sources/App/Settings/Sensors/List/SensorListViewModel.swift
+Sources/App/Settings/Sensors/SensorDeviceAvailability.swift
+Sources/App/Utilities/AppMacBridgeStatusItemConfiguration.swift

@@ -20,16 +20,18 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        Current.Log.info("native macOS app finished launching")
         #if DEBUG
         MacDebugSnapshot.startIfRequested()
         #endif
         guard !Current.isRunningTests else { return }
         // As upstream's setupModels(): keeps the GRDB models (zones, entities) in sync.
+        // (Notification categories are set up by MacNotificationManager.)
         Current.modelManager.cleanup().cauterize()
         Current.modelManager.subscribe(isAppInForeground: { true })
-        for api in Current.apis {
-            api.connection.connect()
-        }
+        MacLifecycle.shared.start()
+        MacNotificationManager.shared.start()
+        MacMenuBarModel.shared.apply()
     }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
@@ -42,7 +44,7 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
-        // Keeps running for notifications and sensors (the menu-bar item arrives in phase 2).
+        // Keeps running for notifications, sensors and the menu-bar item.
         false
     }
 }

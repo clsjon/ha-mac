@@ -792,6 +792,15 @@ public class HomeAssistantAPI {
                 $0.AppData = appData
             }
 
+            #if os(macOS)
+            if Current.settingsStore.pushID == nil {
+                // Native macOS build: a self-signed app gets no APNs relay push. Home Assistant
+                // creates its notify service for a websocket-only device and delivers over the
+                // push channel LocalPushManager subscribes to while the app runs.
+                $0.AppData = ["push_websocket_channel": true]
+            }
+            #endif
+
             $0.AppIdentifier = AppConstants.BundleID
             $0.AppName = Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String
             $0.AppVersion = HomeAssistantAPI.clientVersionDescription

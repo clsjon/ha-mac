@@ -36,6 +36,11 @@ struct MacRootView: View {
         .onReceive(NotificationCenter.default.publisher(for: .macAddServer)) { _ in
             isAddingServer = true
         }
+        .onReceive(NotificationCenter.default.publisher(for: .macSelectServer)) { note in
+            if let identifier = note.object as? String {
+                serverIdentifier = identifier
+            }
+        }
     }
 
     private var selectedServer: Server? {
